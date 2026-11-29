@@ -175,6 +175,7 @@ void main() {
     );
     expect(localizations, contains('Powered by Example Mobile'));
     expect(localizations, contains('Được cung cấp bởi Example Mobile'));
+    expect(localizations, isNot(contains('\r')));
 
     final fastfile = await _read(destination, 'apps/main/fastlane/Fastfile');
     expect(fastfile, contains('package_name: "com.example.mobile"'));

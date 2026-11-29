@@ -522,7 +522,9 @@ class CreateProjectGenerator {
       }
     }
 
-    await file.writeAsString('${const ListToCsvConverter().convert(rows)}\n');
+    await file.writeAsString(
+      '${const ListToCsvConverter(eol: '\n').convert(rows)}\n',
+    );
     changedFiles.add(path.relative(file.path, from: projectRoot));
   }
 
