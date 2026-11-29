@@ -19,7 +19,10 @@ dependencies:
   extended_image: ^10.0.1
   flutter_svg_provider: ^1.0.3
   flutter_svg: ^2.0.9
-  flutter_avif: ^3.1.0
+  # Exact pins: apps/main/android/build.gradle disables flutter_avif_android's
+  # duplicate Kotlin plugin class, which is only safe for 3.1.0.
+  flutter_avif: 3.1.0
+  flutter_avif_android: 3.1.0
   file_picker: 10.3.10
   image_picker: 1.2.1
   image_editor: ^1.0.0
