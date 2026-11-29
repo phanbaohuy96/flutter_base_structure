@@ -193,7 +193,7 @@ jobs:
       - name: Setup Flutter
         uses: subosito/flutter-action@v2
         with:
-          flutter-version: '3.47.0'
+          flutter-version: '3.47.9'
           channel: 'stable'
       
       - name: Setup Ruby and Bundler

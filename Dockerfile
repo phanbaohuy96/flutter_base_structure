@@ -2,7 +2,7 @@
 FROM dart:stable AS builder
 
 # Set Flutter version
-ENV FLUTTER_VERSION=3.47.0
+ENV FLUTTER_VERSION=3.47.9
 
 # Set path
 ENV FLUTTER_HOME=/flutter

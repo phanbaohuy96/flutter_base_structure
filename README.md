@@ -39,8 +39,8 @@ The template is currently aligned to:
 
 | Area | Version / setting |
 | --- | --- |
-| Flutter SDK | `3.47.0` from `fvm_pubspec.yaml` |
-| Dart SDK | `3.13.0` with Flutter 3.47.0 |
+| Flutter SDK | `3.47.9` from `fvm_pubspec.yaml` |
+| Dart SDK | `3.13.7` with Flutter 3.47.9 |
 | Package constraints | Dart `>=3.8.0 <4.0.0`; Flutter mostly `>=3.32.0` |
 | Android | AGP `8.11.1`, Kotlin `2.2.20`, Gradle `8.14.3`, Java `17` |
 | Android SDK | `minSdkVersion 26`, `targetSdkVersion 35`, NDK `28.2.13676358` |
