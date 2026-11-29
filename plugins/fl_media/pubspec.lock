@@ -371,7 +371,7 @@ packages:
     source: hosted
     version: "3.1.0"
   flutter_avif_android:
-    dependency: transitive
+    dependency: "direct main"
     description:
       name: flutter_avif_android
       sha256: "1da135ea0d74225fae3154f954f9ba4cf7aa5e56b30d9851fcfc0ddecab9d8c5"

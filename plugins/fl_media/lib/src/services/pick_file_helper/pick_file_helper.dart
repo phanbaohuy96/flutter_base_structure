@@ -72,8 +72,9 @@ class PickFileHelper {
     if (type == FileType.media) {
       final picker = ImagePicker();
       final stopwatch = Stopwatch()..start();
+      final List<XFile> result;
       try {
-        final result = allowMultiple
+        result = allowMultiple
             ? await picker.pickMultipleMedia(
                 limit: limit,
               )
@@ -82,7 +83,6 @@ class PickFileHelper {
               );
 
         stopwatch.stop();
-        return await Future.wait([...result.map(FilePicked.fromXFile)]);
       } catch (e) {
         stopwatch.stop();
         // Only fallback when the error fires almost instantly, which
@@ -93,12 +93,12 @@ class PickFileHelper {
 
         // Fallback: pickMultipleMedia / pickMedia require iOS 14+.
         // Use file_picker for broad compatibility.
-        final files = await pickFiles(
+        return pickFiles(
           allowMultiple: allowMultiple,
           type: FileType.media,
         );
-        return files;
       }
+      return Future.wait([...result.map(FilePicked.fromXFile)]);
     }
 
     /// Picks image file(s) from the device's gallery.
@@ -113,13 +113,13 @@ class PickFileHelper {
       final picker = ImagePicker();
       if (allowMultiple) {
         final stopwatch = Stopwatch()..start();
+        List<XFile>? result;
         try {
-          final result = await picker.pickMultiImage(
+          result = await picker.pickMultiImage(
             limit: limit,
           );
 
           stopwatch.stop();
-          return await Future.wait([...result.map(FilePicked.fromXFile)]);
         } catch (e) {
           stopwatch.stop();
           // Only fallback when the error fires almost instantly, which
@@ -129,6 +129,9 @@ class PickFileHelper {
           }
           // Fallback: pickMultiImage requires iOS 14+.
           // Fall through to single pickImage below.
+        }
+        if (result != null) {
+          return Future.wait([...result.map(FilePicked.fromXFile)]);
         }
       }
 
@@ -152,13 +155,13 @@ class PickFileHelper {
       final picker = ImagePicker();
       if (allowMultiple) {
         final stopwatch = Stopwatch()..start();
+        List<XFile>? result;
         try {
-          final result = await picker.pickMultiVideo(
+          result = await picker.pickMultiVideo(
             limit: limit,
           );
 
           stopwatch.stop();
-          return await Future.wait([...result.map(FilePicked.fromXFile)]);
         } catch (e) {
           stopwatch.stop();
           // Only fallback when the error fires almost instantly, which
@@ -168,6 +171,9 @@ class PickFileHelper {
           }
           // Fallback: pickMultiVideo requires iOS 14+.
           // Fall through to single pickVideo below.
+        }
+        if (result != null) {
+          return Future.wait([...result.map(FilePicked.fromXFile)]);
         }
       }
       final file = await picker.pickVideo(

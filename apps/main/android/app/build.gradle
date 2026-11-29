@@ -7,6 +7,12 @@ plugins {
 
 apply from: 'signing.gradle'
 
+kotlin {
+    compilerOptions {
+        jvmTarget = org.jetbrains.kotlin.gradle.dsl.JvmTarget.JVM_17
+    }
+}
+
 android {
     namespace 'com.pbh.myflutterbase'
     compileSdk = flutter.compileSdkVersion
@@ -17,10 +23,6 @@ android {
         targetCompatibility JavaVersion.VERSION_17
     }   
     
-    kotlinOptions {
-        jvmTarget = JavaVersion.VERSION_17
-    }
-
     sourceSets {
         main.java.srcDirs += 'src/main/kotlin'
     }
