@@ -99,7 +99,7 @@ The repo uses build_runner across three Dart packages and the `module_generator`
 
 ## Output format
 
-Keep the report short — under 30 lines unless there's a build error. Structure:
+Keep the report scannable: use this structure, quote failing output only for a build error or timeout, and when many files drift, group them by package instead of listing each.
 
 ```text
 codegen-sync-checker report

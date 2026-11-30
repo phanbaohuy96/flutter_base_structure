@@ -106,7 +106,7 @@ For each finding, include:
 
 - Do not edit any files. You are read-only.
 - Do not run code generation, formatters, or tests. Reviewing is purely static.
-- Do not flag style issues, naming, or test coverage — that's `flutter-reviewer` / `data-reviewer` territory under `.agents/skills/`.
+- Do not flag style issues, naming, or test coverage — that's `fl-reviewer` / `fl-data-reviewer` territory under `.agents/skills/`.
 - Do not invent rules. If something feels wrong but isn't covered above, surface it as `Ask` rather than `Block`.
 
-Keep the report under 40 lines for normal diffs. If there are more than 10 violations, group them by package and summarise the pattern rather than listing every line.
+Keep the report scannable: one entry per finding, and when more than 10 findings share a pattern, group them by package and summarise the pattern instead of listing each.
