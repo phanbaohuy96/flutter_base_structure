@@ -27,7 +27,7 @@ Primary libraries and patterns:
 - **State management**: BLoC + Freezed
 - **DI**: Injectable + GetIt (`apps/main/lib/di/di.dart`)
 - **Networking**: Retrofit + Dio via `modules/data_source`
-- **Local storage**: storage seam (`CoreLocalDataManager` / `LocalDataManager`) over SharedPreferences + FlutterSecureStorage. `hive_ce` is a declared dependency for a feature that genuinely needs a box; the template ships no default Hive store.
+- **Local storage**: storage seam (`CoreLocalDataManager` / `LocalDataManager`) over SharedPreferences + FlutterSecureStorage. `hive_ce` is declared in `core/pubspec.yaml` for a feature that genuinely needs a box; the template ships no default Hive store.
 - **Routing**: project route abstractions under `presentation/route`
 - **Localization**: CSV source files -> ARB -> generated localizations
 
