@@ -1,7 +1,7 @@
 import 'package:fl_navigation/fl_navigation.dart';
-import 'package:flutter/material.dart';
 import 'package:flutter_web_plugins/flutter_web_plugins.dart'
     if (dart.library.io) 'package:flutter_web_plugins/url_strategy.dart';
+import 'package:material_ui/material_ui.dart';
 
 import 'browser_marker.dart' if (dart.library.html) 'browser_marker_web.dart';
 
@@ -37,6 +37,8 @@ class _NavigationDemoAppState extends State<NavigationDemoApp> {
     return MaterialApp.router(
       title: 'fl_navigation example',
       theme: ThemeData(colorSchemeSeed: Colors.indigo),
+      // ignore: deprecated_member_use
+      builder: (context, child) => MaterialUiCompatibilityBridge(child: child!),
       routerConfig: _router,
     );
   }

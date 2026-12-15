@@ -27,8 +27,8 @@ Do not introduce Widgetbook, Storybook, or custom preview apps unless the user e
 Import the preview API in the package that owns the widget:
 
 ```dart
-import 'package:flutter/material.dart';
 import 'package:flutter/widget_previews.dart';
+import 'package:material_ui/material_ui.dart';
 
 @Preview(name: 'Feature card')
 Widget featureCardPreview() => const FeatureCard();

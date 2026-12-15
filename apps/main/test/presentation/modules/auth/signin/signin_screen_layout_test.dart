@@ -1,11 +1,10 @@
 import 'dart:convert';
 
 import 'package:core/core.dart';
-import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
-import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:get_it/get_it.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:my_flutter_base/domain/usecases/auth/auth_usecase.dart';
 import 'package:my_flutter_base/generated/assets.dart';
 import 'package:my_flutter_base/l10n/generated/app_localizations.dart';
@@ -59,9 +58,7 @@ void main() {
           FlMediaLocalizations.delegate,
           CoreLocalizations.delegate,
           AppLocalizations.delegate,
-          GlobalMaterialLocalizations.delegate,
-          GlobalWidgetsLocalizations.delegate,
-          GlobalCupertinoLocalizations.delegate,
+          ...GlobalMaterialLocalizations.delegates,
         ],
         supportedLocales: AppLocale.supportedLocales,
         home: MediaQuery(

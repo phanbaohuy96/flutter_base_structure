@@ -1,5 +1,5 @@
 import 'package:core/core.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 typedef MainDashboardFactoryBuilder =
     Widget Function(BuildContext context, PageController controller);

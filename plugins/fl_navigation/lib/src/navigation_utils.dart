@@ -1,7 +1,7 @@
 import 'package:fl_utils/fl_utils.dart';
 import 'package:flutter/foundation.dart';
-import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// Controls how GoRouter interprets destination strings.
 enum GoRouterNavigationTarget { location, name }

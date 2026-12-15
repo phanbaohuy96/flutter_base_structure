@@ -1,10 +1,10 @@
 import 'dart:developer';
 
+import 'package:cupertino_ui/cupertino_ui.dart';
 import 'package:fl_utils/fl_utils.dart';
-import 'package:flutter/cupertino.dart';
 import 'package:flutter/foundation.dart';
-import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// Function signature for verifying if a URI path matches a route's
 /// requirements.

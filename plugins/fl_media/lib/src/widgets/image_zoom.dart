@@ -5,7 +5,7 @@ import 'dart:io'
 import 'package:extended_image/extended_image.dart';
 import 'package:fl_ui/fl_ui.dart';
 import 'package:fl_utils/fl_utils.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 class ImageZoom extends StatefulWidget {
   final String url;

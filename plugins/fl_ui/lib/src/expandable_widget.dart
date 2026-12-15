@@ -1,5 +1,5 @@
 import 'package:expandable/expandable.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 export 'package:expandable/expandable.dart';
 

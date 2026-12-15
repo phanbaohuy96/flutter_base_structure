@@ -2,9 +2,9 @@ import 'dart:async';
 import 'dart:io';
 
 import 'package:flutter/foundation.dart';
-import 'package:flutter/material.dart';
+import 'package:get_thumbnail_video/video_thumbnail.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:path/path.dart' as path;
-import 'package:video_thumbnail/video_thumbnail.dart';
 
 import '../../core.dart';
 import '../../l10n/localization_ext.dart';

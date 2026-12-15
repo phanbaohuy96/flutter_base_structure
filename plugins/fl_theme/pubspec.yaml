@@ -12,11 +12,12 @@ environment:
 dependencies:
   flutter:
     sdk: flutter
+  material_ui: ^1.14.0
 
   fl_utils:
     path: ../fl_utils
 
-  flex_color_scheme: ^8.4.0
+  flex_color_scheme: ^9.0.0
 
 dev_dependencies:
   flutter_test:

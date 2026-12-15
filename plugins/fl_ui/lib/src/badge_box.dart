@@ -1,6 +1,6 @@
 import 'package:badges/badges.dart' as badge;
 import 'package:fl_theme/fl_theme.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 class BadgeBox extends StatelessWidget {
   final int count;

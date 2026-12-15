@@ -1,6 +1,5 @@
 import 'package:core/core.dart';
-import 'package:flutter/material.dart';
-import 'package:flutter_localizations/flutter_localizations.dart';
+import 'package:material_ui/material_ui.dart';
 
 import '../di/di.dart';
 import '../l10n/generated/app_localizations.dart';
@@ -129,17 +128,18 @@ class _MyAppState extends State<MainApplication>
         FlMediaLocalizations.delegate,
         CoreLocalizations.delegate,
         AppLocalizations.delegate,
-        GlobalMaterialLocalizations.delegate,
-        GlobalWidgetsLocalizations.delegate,
-        GlobalCupertinoLocalizations.delegate,
+        ...GlobalMaterialLocalizations.delegates,
       ],
       supportedLocales: AppLocale.supportedLocales,
       locale: state.locale,
       routerConfig: _router ??= buildAppRouter(appBloc),
       builder: EasyLoading.init(
         builder: (_, child) {
-          return FlashyFlushbarProvider(
-            child: TextScaleFixed(child: child ?? const SizedBox()),
+          // ignore: deprecated_member_use
+          return MaterialUiCompatibilityBridge(
+            child: FlashyFlushbarProvider(
+              child: TextScaleFixed(child: child ?? const SizedBox()),
+            ),
           );
         },
       ),

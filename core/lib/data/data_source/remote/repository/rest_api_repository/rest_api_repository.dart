@@ -5,7 +5,7 @@ part 'rest_api_repository.g.dart';
 
 ///////////////////////////////////////////////////////////////////////
 //                https://pub.dev/packages/retrofit                 //
-// dart run build_runner build --delete-conflicting-outputs //
+// dart run build_runner build //
 ////////////////////////////////////////////////////////////////////
 
 @RestApi()

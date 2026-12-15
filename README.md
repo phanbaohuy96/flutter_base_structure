@@ -39,13 +39,13 @@ The template is currently aligned to:
 
 | Area | Version / setting |
 | --- | --- |
-| Flutter SDK | `3.47.9` from `fvm_pubspec.yaml` |
-| Dart SDK | `3.13.7` with Flutter 3.47.9 |
+| Flutter SDK | `3.50.3` from `fvm_pubspec.yaml` |
+| Dart SDK | `3.14.3` with Flutter 3.50.3 |
 | Package constraints | Dart `>=3.8.0 <4.0.0`; Flutter mostly `>=3.32.0` |
 | Android | AGP `8.11.1`, Kotlin `2.2.20`, Gradle `8.14.3`, Java `17` |
 | Android SDK | `minSdkVersion 26`, `targetSdkVersion 35`, NDK `28.2.13676358` |
 | iOS | Minimum platform `15.0` |
-| Codegen | `freezed 3.2.3`, `retrofit_generator 10.2.3`, `json_serializable ^6.11.1`, `hive_ce_generator ^1.9.3`, `injectable_generator ^2.6.2` |
+| Codegen | `freezed 4.0.3`, `retrofit_generator 10.3.4`, `json_serializable ^6.15.2`, `hive_ce_generator 1.11.3`, `injectable_generator ^3.1.4` |
 
 The makefile auto-detects `fvm` and runs `fvm flutter` / `fvm dart` when
 available; otherwise it falls back to the system `flutter` / `dart` commands.

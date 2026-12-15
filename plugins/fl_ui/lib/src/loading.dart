@@ -1,5 +1,5 @@
+import 'package:cupertino_ui/cupertino_ui.dart';
 import 'package:fl_theme/fl_theme.dart';
-import 'package:flutter/cupertino.dart';
 
 class Loading extends StatelessWidget {
   final Brightness? brightness;

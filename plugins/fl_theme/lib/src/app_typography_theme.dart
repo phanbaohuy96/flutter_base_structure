@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 import 'app_text_theme.dart';
 import 'json/theme_json_typography.dart';

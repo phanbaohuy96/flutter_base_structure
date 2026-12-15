@@ -9,14 +9,15 @@
 // coverage:ignore-file
 
 // ignore_for_file: no_leading_underscores_for_library_prefixes
+
 import 'package:core/common/constants.dart' as _i965;
 import 'package:core/core.dart' as _i494;
 import 'package:core/di/core_micro.dart' as _i918;
 import 'package:data_source/data_source.dart' as _i541;
-import 'package:flutter/material.dart' as _i409;
 import 'package:flutter_secure_storage/flutter_secure_storage.dart' as _i558;
 import 'package:get_it/get_it.dart' as _i174;
 import 'package:injectable/injectable.dart' as _i526;
+import 'package:material_ui/material_ui.dart' as _i818;
 
 import '../common/constants/image_constants.dart' as _i835;
 import '../data/data_source/datasource_module.dart' as _i737;
@@ -43,17 +44,17 @@ Future<_i174.GetIt> $initGetIt(
   final appDatasourceModule = _$AppDatasourceModule();
   gh.singleton<_i494.SQLiteDatabase>(() => _i833.SQLiteDatabaseImpl());
   gh.factory<_i539.AuthCredentialSource>(() => _i118.MockAuthRemoteSource());
-  gh.lazySingleton<_i844.SignInRedirectResolver>(
-    () => _i844.DefaultSignInRedirectResolver(),
-  );
   gh.lazySingleton<_i655.LocalDataManager>(
     () => _i655.LocalDataManager(
       gh<_i494.SharedPreferences>(),
       gh<_i558.FlutterSecureStorage>(),
     ),
   );
+  gh.lazySingleton<_i844.SignInRedirectResolver>(
+    () => _i844.DefaultSignInRedirectResolver(),
+  );
   gh.singleton<_i965.CoreImageConstant>(() => _i835.ImageConstant());
-  gh.factoryParam<_i494.ThemeDialog, _i409.BuildContext, dynamic>(
+  gh.factoryParam<_i494.ThemeDialog, _i818.BuildContext, dynamic>(
     (context, _) => _i83.AppThemeDialog(context),
   );
   gh.lazySingleton<_i655.AppPreferenceData>(

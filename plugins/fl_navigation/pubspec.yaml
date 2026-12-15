@@ -12,6 +12,8 @@ environment:
 dependencies:
   flutter:
     sdk: flutter
+  material_ui: ^1.14.0
+  cupertino_ui: ^1.1.8
 
   fl_utils:
     path: ../fl_utils

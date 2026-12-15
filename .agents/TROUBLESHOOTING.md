@@ -45,8 +45,8 @@ fvm dart run build_runner clean   # inside apps/main, core, or modules/data_sour
 make gen_all
 ```
 
-The makefile already passes `--delete-conflicting-outputs`; only worry
-about this when invoking `dart run build_runner` directly.
+build_runner 2.16+ replaces conflicting outputs on its own, so no extra
+flag is needed, whether through the makefile or `dart run build_runner` directly.
 
 ---
 

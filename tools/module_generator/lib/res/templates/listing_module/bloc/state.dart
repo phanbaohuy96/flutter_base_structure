@@ -7,9 +7,9 @@ part of '${moduleNameKey}_bloc.dart';
 @freezed
 abstract class _StateData with _\$StateData {
   const factory _StateData({
-    @Default(<$modelNameKey>[]) final List<$modelNameKey> items,
-    @Default(false) final bool canLoadMore,
-    final ${modelNameKey}Filter? filter,
+    @Default(<$modelNameKey>[]) List<$modelNameKey> items,
+    @Default(false) bool canLoadMore,
+    ${modelNameKey}Filter? filter,
   }) = __StateData;
 }
 

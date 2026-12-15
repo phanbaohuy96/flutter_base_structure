@@ -11,8 +11,10 @@ environment:
 dependencies:
   flutter:
     sdk: flutter
+  material_ui: ^1.14.0
+  cupertino_ui: ^1.1.8
 
-  uuid: 
+  uuid:
 
   carousel_slider: ^5.0.0
   dots_indicator: ^2.1.0

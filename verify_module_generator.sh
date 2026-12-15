@@ -157,12 +157,12 @@ echoColor $GREEN "===> Running code generation..."
 # fails with an unhelpful `FormatException: Not an instance of Type`.
 (
   cd "$DATA_DIR"
-  $DART_CMD run build_runner build --delete-conflicting-outputs
+  $DART_CMD run build_runner build
 )
 (
   cd "$APP_DIR"
   $DART_CMD run module_generator:generate_build_runner_config
-  $DART_CMD run build_runner build --delete-conflicting-outputs
+  $DART_CMD run build_runner build
 )
 
 echoColor $GREEN "===> Analyzing $APP_DIR and $DATA_DIR..."

@@ -1,5 +1,5 @@
 import 'package:fl_theme/fl_theme.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 class Separator extends StatelessWidget {
   const Separator({

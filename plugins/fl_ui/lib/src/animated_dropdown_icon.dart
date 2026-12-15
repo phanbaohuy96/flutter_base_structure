@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 class AnimatedDropdownIcon extends StatefulWidget {
   final bool isExpanded;
