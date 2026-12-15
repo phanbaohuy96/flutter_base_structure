@@ -41,7 +41,9 @@ class _DropdownMenuButtonState<T> extends State<DropdownMenuButton<T>> {
   @override
   void didUpdateWidget(covariant DropdownMenuButton<T> oldWidget) {
     super.didUpdateWidget(oldWidget);
-    _valueNotifier.value = widget.value;
+    if (oldWidget.value != widget.value) {
+      _valueNotifier.value = widget.value;
+    }
   }
 
   @override

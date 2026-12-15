@@ -6,15 +6,13 @@ publish_to: none
 
 environment:
   sdk: '>=3.8.0 <4.0.0'
-  flutter: ">=3.38.0"
+  flutter: ">=3.50.0"
 
 dependencies:
   flutter:
     sdk: flutter
 
   #language
-  flutter_localizations:
-    sdk: flutter
   material_ui: ^1.14.0
 
   extended_image: ^10.0.1

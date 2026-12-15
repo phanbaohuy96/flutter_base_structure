@@ -216,7 +216,7 @@ Rules:
 - Bloc extends `CoreBlocBase<E, S>` and is annotated `@Injectable()`. Apps that need cross-cutting bloc behavior (analytics, common error mapping, feature-flag plumbing) may introduce an `AppBlocBase<E, S> extends CoreBlocBase<E, S>` under `apps/main/lib/presentation/base/` and have feature blocs extend that instead. Don't add the indirection while it would stay empty.
 - Events are hand-written subclasses of one abstract `<Feature>Event`; do not use Freezed unions for events.
 - States are hand-written subclasses of one abstract `<Feature>State`; do not use `FeatureState.loading()` / `.loaded()` Freezed unions.
-- State subclasses share one Freezed `_StateData` class, declared `@freezed abstract class` (one factory constructor, so `abstract` rather than `sealed`). Its file starts with `// ignore_for_file: unused_element, unused_element_parameter`, which freezed 3's generated private-class factory requires.
+- State subclasses share one Freezed `_StateData` class, declared `@freezed abstract class` (one factory constructor, so `abstract` rather than `sealed`). Under freezed 4 it needs no `ignore_for_file` header; don't add the `unused_element` / `unused_element_parameter` ignores that freezed 3 required.
 - The abstract state exposes `copyWith<T extends FeatureState>({_StateData? data})` backed by a `_factories` map, resolved through the shared `resolveState` helper from `package:core/core.dart`.
 - Every concrete state class must be registered in `_factories` in the same edit. A missing registration throws a descriptive `StateError` naming the unregistered state (via `resolveState`), not an opaque null-check failure.
 - Use `package:core/core.dart` for BLoC exports instead of importing `flutter_bloc` directly.

@@ -210,16 +210,12 @@ void main() {
       final bloc = source['bloc']! as Map<String, String>;
       final emitted = _emit(bloc['state']!);
 
-      // freezed 3 emits factory parameters the analyzer reports as unused on a
-      // private class; `signin_state.dart` carries both codes for the same
-      // reason.
-      test('$moduleName ignores freezed private-class noise', () {
-        expect(
-          emitted,
-          startsWith(
-            '// ignore_for_file: unused_element, unused_element_parameter',
-          ),
-        );
+      // freezed 3 needed an `unused_element, unused_element_parameter` ignore
+      // header on the private _StateData; freezed 4's generated code no longer
+      // trips the analyzer, so the header must not come back.
+      test('$moduleName needs no freezed ignore header', () {
+        expect(emitted, startsWith('part of '));
+        expect(emitted, isNot(contains('ignore_for_file')));
       });
 
       test('$moduleName declares _StateData as abstract, not sealed', () {

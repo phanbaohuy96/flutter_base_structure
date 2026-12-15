@@ -6,15 +6,13 @@ publish_to: none
 
 environment:
   sdk: '>=3.8.0 <4.0.0'
-  flutter: ">=3.32.0"
+  flutter: ">=3.50.0"
 
 dependencies:
   flutter:
     sdk: flutter
 
   #language
-  flutter_localizations:
-    sdk: flutter
   material_ui: ^1.14.0
   cupertino_ui: ^1.1.8
   sprintf: 7.0.0
@@ -63,6 +61,9 @@ dependencies:
   flutter_spinkit: ^5.1.0
   flutter_easyloading: ^3.0.3
   dotted_border: ^2.0.0
+  # Pre-release pin: the stable 6.x line calls getDefaultProguardFile('proguard-android.txt'),
+  # which AGP 9 (required by Flutter 3.50) rejects. Move to the next stable release, or to the
+  # official webview_flutter, as soon as one builds under AGP 9.
   flutter_inappwebview: 6.2.0-beta.3
   get_thumbnail_video: ^0.7.3
   video_player: ^2.4.5

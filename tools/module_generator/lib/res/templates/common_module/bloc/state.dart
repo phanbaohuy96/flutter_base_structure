@@ -1,8 +1,7 @@
 import '../../../../common/definitions.dart';
 
 const commonModuleState =
-    '''// ignore_for_file: unused_element, unused_element_parameter
-part of '${moduleNameKey}_bloc.dart';
+    '''part of '${moduleNameKey}_bloc.dart';
 
 @freezed
 abstract class _StateData with _\$StateData {
