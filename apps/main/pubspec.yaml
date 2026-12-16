@@ -19,7 +19,6 @@ dependencies:
 
   # language
   material_ui: ^1.14.0
-  cupertino_ui: ^1.1.8
 
   # base
   flutter_native_splash: ^2.2.8

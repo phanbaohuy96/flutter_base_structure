@@ -1,6 +1,5 @@
 import 'dart:developer';
 
-import 'package:cupertino_ui/cupertino_ui.dart';
 import 'package:fl_utils/fl_utils.dart';
 import 'package:flutter/foundation.dart';
 import 'package:go_router/go_router.dart';
