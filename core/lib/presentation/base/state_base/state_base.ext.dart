@@ -116,8 +116,8 @@ void showFlushBar({
         backgroundColor ??
         globalNavigatorKey.currentContext?.theme.colorScheme.secondary ??
         Colors.white,
-    // The flushbar overlay sits above every Material, and IconButton needs one
-    // when the app runs with useMaterial3: false.
+    // The flushbar overlay sits above every material_ui Material, and
+    // IconButton needs one when the app runs with useMaterial3: false.
     trailingWidget: const Material(
       type: MaterialType.transparency,
       child: IconButton(

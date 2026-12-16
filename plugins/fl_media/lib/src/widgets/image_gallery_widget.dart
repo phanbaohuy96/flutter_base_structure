@@ -83,7 +83,8 @@ class _ImageGalleryWidgetState extends State<ImageGalleryWidget> {
 
   List<String> get images => widget.images;
 
-  /// The settled page, kept in range for indexing [images].
+  /// The page [PageView] reports as current (it switches once a swipe passes
+  /// halfway), kept in range for indexing [images].
   int get _currentPage => _page.value.clamp(0, images.length - 1);
 
   @override
