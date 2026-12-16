@@ -164,7 +164,7 @@ class _ImageGalleryWidgetState extends State<ImageGalleryWidget> {
               child: Row(
                 children: [
                   ...?widget.actions,
-                  if (widget.onDownload != null)
+                  if (widget.onDownload != null && pageCount > 0)
                     IconButton(
                       onPressed: () => widget.onDownload!(
                         images[_currentPage.round().clamp(0, pageCount - 1)],

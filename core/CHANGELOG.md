@@ -4,11 +4,14 @@
   `package:material_ui/material_ui.dart`; consumers need Flutter 3.50.
 * **Breaking — removed widgets built on legacy-Material ink widgets:**
   `DateInputCalendarPicker`, `WeekInputCalendarPicker`,
-  `TableCalendarDatePicker`, `VideoViewerScreen`/`VideoViewerArgs`,
-  `HtmlWidgetWrapper`, and the `HtmlViewerScreen` module with its coordinator
-  and route. Their packages need a legacy `Material` ancestor; see the
-  Material rule in `AGENTS.md`. Forks depending on any of these should vendor
-  them from git history before upgrading.
+  `TableCalendarDatePicker` and `showCalendarDatePicker`;
+  `VideoViewerScreen`/`VideoViewerArgs`; `HtmlWidgetWrapper` and
+  `CustomHTMLWidgetFactory`; and the `HtmlViewerScreen` module
+  (`HtmlviewerScreenArgs`, `HtmlViewerRoute` and the `openHtmlViewer`
+  coordinator). Their packages need a legacy `Material` ancestor; see the
+  Material rule in `AGENTS.md`. To show HTML, use
+  `context.openWebView(html: ...)`. Forks depending on any of these should
+  vendor them from git history before upgrading.
 * **Breaking — dropped dependencies and re-exports:** core no longer depends
   on or re-exports `table_calendar` and `flutter_widget_from_html`, and no
   longer depends on `fwfh_chewie`, `chewie`, `video_player` (`fl_media`

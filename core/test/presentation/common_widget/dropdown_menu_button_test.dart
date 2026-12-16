@@ -21,6 +21,10 @@ Widget _host({
               items: const ['a', 'b'],
               value: value,
               itemBuilder: (item) => Text('item $item'),
+              menuItemStyleData: MenuItemStyleData(
+                selectedMenuItemBuilder: (context, child) =>
+                    KeyedSubtree(key: _selectedKey, child: child),
+              ),
               onTap: onTap,
               onChanged: (next) {
                 onChanged(next);
@@ -34,6 +38,9 @@ Widget _host({
   );
 }
 
+/// Wraps the menu item DropdownButton2 renders as selected.
+const _selectedKey = ValueKey('selected-menu-item');
+
 /// The value DropdownButton2 shows as selected, read from the listenable that
 /// DropdownMenuButton feeds from its `value`.
 String? _selectedValue(WidgetTester tester) {
@@ -42,6 +49,12 @@ String? _selectedValue(WidgetTester tester) {
   );
   return dropdown.valueListenable!.value;
 }
+
+/// The open menu's item that DropdownButton2 marks as selected.
+Finder _selectedMenuItem(String text) => find.descendant(
+  of: find.byKey(_selectedKey),
+  matching: find.text(text),
+);
 
 void main() {
   testWidgets('reports the picked item and follows the new parent value', (
@@ -57,6 +70,7 @@ void main() {
     await tester.tap(find.text('open'));
     await tester.pumpAndSettle();
     expect(opened, 1);
+    expect(_selectedMenuItem('item a'), findsOneWidget);
 
     await tester.tap(find.text('item b').last);
     await tester.pumpAndSettle();
@@ -64,6 +78,11 @@ void main() {
     expect(reported, 'b');
     expect(find.text('value: b'), findsOneWidget);
     expect(_selectedValue(tester), 'b');
+
+    await tester.tap(find.text('open'));
+    await tester.pumpAndSettle();
+    expect(_selectedMenuItem('item b'), findsOneWidget);
+    expect(_selectedMenuItem('item a'), findsNothing);
     expect(tester.takeException(), isNull);
   });
 }
