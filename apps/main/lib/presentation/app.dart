@@ -134,10 +134,10 @@ class _MyAppState extends State<MainApplication>
       locale: state.locale,
       routerConfig: _router ??= buildAppRouter(appBloc),
       builder: EasyLoading.init(
-        builder: (_, child) {
-          // ignore: deprecated_member_use
-          return MaterialUiCompatibilityBridge(
-            child: FlashyFlushbarProvider(
+        builder: (context, child) {
+          return materialUiBridgeBuilder(
+            context,
+            FlashyFlushbarProvider(
               child: TextScaleFixed(child: child ?? const SizedBox()),
             ),
           );

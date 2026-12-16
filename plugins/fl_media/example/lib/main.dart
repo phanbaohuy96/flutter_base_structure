@@ -1,3 +1,4 @@
+import 'package:fl_utils/fl_utils.dart';
 import 'package:material_ui/material_ui.dart';
 
 void main() {
@@ -15,8 +16,7 @@ class _MyAppState extends State<MyApp> {
   @override
   Widget build(BuildContext context) {
     return MaterialApp(
-      // ignore: deprecated_member_use
-      builder: (context, child) => MaterialUiCompatibilityBridge(child: child!),
+      builder: materialUiBridgeBuilder,
       home: Scaffold(
         appBar: AppBar(
           title: const Text('Fl Media'),

@@ -21,6 +21,15 @@ class CustomVideoControls extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    // chewie's fullscreen route is a legacy-Material Scaffold, which the
+    // material_ui Slider below does not accept as its Material ancestor.
+    return Material(
+      type: MaterialType.transparency,
+      child: Builder(builder: _buildControls),
+    );
+  }
+
+  Widget _buildControls(BuildContext context) {
     final chewieController = ChewieController.of(context);
     final videoController = chewieController.videoPlayerController;
     final textTheme = Theme.of(context).textTheme;

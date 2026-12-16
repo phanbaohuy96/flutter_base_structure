@@ -1,3 +1,13 @@
+## 0.0.4
+
+* Generated code targets Flutter 3.50, which decouples Material and Cupertino
+  from the SDK. Modules import `package:material_ui/material_ui.dart` instead
+  of the deprecated `package:flutter/material.dart`.
+* Freezed classes follow freezed 4: factory parameters no longer carry
+  `final` (Dart 3.13 rejects it), and state files drop the
+  `// ignore_for_file: unused_element, unused_element_parameter` header that
+  freezed 3's private-class factory needed.
+
 ## 0.0.3
 
 * A generated repository is now a real retrofit client, which is what every

@@ -30,7 +30,7 @@ Primary libraries and patterns:
 - **Local storage**: storage seam (`CoreLocalDataManager` / `LocalDataManager`) over SharedPreferences + FlutterSecureStorage. `hive_ce` is declared in `core/pubspec.yaml` for a feature that genuinely needs a box; the template ships no default Hive store.
 - **Routing**: project route abstractions under `presentation/route`
 - **Localization**: CSV source files -> ARB -> generated localizations
-- **Material / Cupertino**: import `package:material_ui/material_ui.dart` and `package:cupertino_ui/cupertino_ui.dart`, never the deprecated `material.dart` / `cupertino.dart` libraries from the `flutter` package. Dependencies that still use the legacy Material library are bridged by `MaterialUiCompatibilityBridge` in `apps/main/lib/presentation/app.dart`.
+- **Material / Cupertino**: import `package:material_ui/material_ui.dart` and `package:cupertino_ui/cupertino_ui.dart`, never the deprecated `material.dart` / `cupertino.dart` libraries from the `flutter` package. Dependencies that still use the legacy Material library are bridged by `materialUiBridgeBuilder` (`fl_utils`, wrapping `MaterialUiCompatibilityBridge`) in every `MaterialApp.builder`. The bridge passes on only `colorScheme`, `textTheme`, `platform`, `visualDensity` and localizations: those widgets get default Material 3 component styling and ignore `useMaterial3: false` and theme extensions. material_ui widgets placed inside a legacy-Material route (for example chewie's fullscreen player) need their own material_ui `Material` ancestor.
 
 Dependency flow:
 

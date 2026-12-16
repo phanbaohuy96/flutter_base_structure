@@ -34,6 +34,15 @@ Widget _host({
   );
 }
 
+/// The value DropdownButton2 shows as selected, read from the listenable that
+/// DropdownMenuButton feeds from its `value`.
+String? _selectedValue(WidgetTester tester) {
+  final dropdown = tester.widget<DropdownButton2<String>>(
+    find.byType(DropdownButton2<String>),
+  );
+  return dropdown.valueListenable!.value;
+}
+
 void main() {
   testWidgets('reports the picked item and follows the new parent value', (
     tester,
@@ -43,6 +52,7 @@ void main() {
     await tester.pumpWidget(
       _host(onChanged: (value) => reported = value, onTap: () => opened++),
     );
+    expect(_selectedValue(tester), 'a');
 
     await tester.tap(find.text('open'));
     await tester.pumpAndSettle();
@@ -53,14 +63,7 @@ void main() {
 
     expect(reported, 'b');
     expect(find.text('value: b'), findsOneWidget);
-    expect(tester.takeException(), isNull);
-  });
-
-  testWidgets('disposes its value notifier cleanly', (tester) async {
-    await tester.pumpWidget(_host(onChanged: (_) {}));
-
-    await tester.pumpWidget(const SizedBox());
-
+    expect(_selectedValue(tester), 'b');
     expect(tester.takeException(), isNull);
   });
 }

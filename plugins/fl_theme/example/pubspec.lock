@@ -145,7 +145,7 @@ packages:
     source: path
     version: "1.0.0"
   fl_utils:
-    dependency: transitive
+    dependency: "direct main"
     description:
       path: "../../fl_utils"
       relative: true

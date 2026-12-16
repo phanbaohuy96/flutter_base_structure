@@ -8,6 +8,7 @@ export 'src/encrypt.dart';
 export 'src/extensions.dart';
 export 'src/jwt_utils.dart';
 export 'src/log_utils.dart';
+export 'src/material_ui_bridge.dart';
 export 'src/mime_type.dart';
 export 'src/number_format_utils.dart';
 export 'src/phone_number_utils.dart';
