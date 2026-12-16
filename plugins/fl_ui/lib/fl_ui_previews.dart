@@ -222,6 +222,11 @@ class _InformationPreview extends StatelessWidget {
             ],
           ),
         ),
+        const SizedBox(height: 16),
+        _PreviewSection(
+          title: 'Separator',
+          child: Separator(color: divider),
+        ),
       ],
     );
   }

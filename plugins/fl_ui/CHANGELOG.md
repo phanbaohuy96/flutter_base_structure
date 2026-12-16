@@ -1,5 +1,9 @@
 ## Unreleased
 
+* **Breaking — removed `PageIndicatorWidget`:** dots_indicator wraps tappable
+  dots in a legacy-Material `InkWell`, which needs a legacy `Material`
+  ancestor; see the Material rule in `AGENTS.md`. Forks depending on it should
+  vendor it from git history before upgrading.
 * **Breaking — pruned cold widgets:** removed after confirming zero references
   across the repo (production, storybook, previews, tests): `HidableBottomNav`,
   `ShimmerWrapper`, `KeepAliveWidget`, `ViewMoreWidget`. Forks depending on any
