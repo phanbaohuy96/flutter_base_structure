@@ -15,6 +15,7 @@ class DropdownMenuButton<T> extends StatefulWidget {
     this.onChanged,
     this.onTap,
     this.dropdownHeight = kMinInteractiveDimension * 6,
+    this.itemHeight = kMinInteractiveDimension,
     this.dropdownStyleData,
     this.menuItemStyleData = const MenuItemStyleData(),
   });
@@ -26,6 +27,10 @@ class DropdownMenuButton<T> extends StatefulWidget {
   final ValueChanged<T?>? onChanged;
   final void Function()? onTap;
   final double dropdownHeight;
+
+  /// Height of each menu item. dropdown_button2 4 sets it per item instead of
+  /// through `MenuItemStyleData.height`.
+  final double itemHeight;
   final DropdownStyleData? dropdownStyleData;
   final MenuItemStyleData menuItemStyleData;
 
@@ -58,7 +63,11 @@ class _DropdownMenuButtonState<T> extends State<DropdownMenuButton<T>> {
         customButton: widget.customButton,
         items: [
           ...widget.items.map(
-            (e) => DropdownItem<T>(value: e, child: widget.itemBuilder(e)),
+            (e) => DropdownItem<T>(
+              value: e,
+              height: widget.itemHeight,
+              child: widget.itemBuilder(e),
+            ),
           ),
         ],
         valueListenable: _valueNotifier,

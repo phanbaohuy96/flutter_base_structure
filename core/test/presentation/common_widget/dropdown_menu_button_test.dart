@@ -85,4 +85,24 @@ void main() {
     expect(_selectedMenuItem('item a'), findsNothing);
     expect(tester.takeException(), isNull);
   });
+
+  testWidgets('applies itemHeight to every menu item', (tester) async {
+    await tester.pumpWidget(
+      MaterialApp(
+        home: Scaffold(
+          body: DropdownMenuButton<String>(
+            customButton: const Text('open'),
+            items: const ['a', 'b'],
+            itemHeight: 32,
+            itemBuilder: (item) => Text('item $item'),
+          ),
+        ),
+      ),
+    );
+
+    final items = tester
+        .widget<DropdownButton2<String>>(find.byType(DropdownButton2<String>))
+        .items!;
+    expect(items.map((item) => item.height), everyElement(32));
+  });
 }

@@ -2,8 +2,11 @@
 
 - **Breaking —** the re-exported `go_router` moved from 16.x to 18.x, which
   detects material_ui's `MaterialApp` and builds `MaterialPage`s again (16.x
-  fell back to `NoTransitionPage`). 17.0's breaking change concerns only
-  `ShellRoute` observers. Requires Flutter 3.50.
+  fell back to `NoTransitionPage`). Requires Flutter 3.50. 17.0's breaking
+  change: navigation inside a `ShellRoute` / `StatefulShellRoute` now also
+  notifies the root `GoRouter` observers. The template has no shell routes;
+  if you add one, pass `notifyRootObserver: false` to keep the app's shared
+  `myNavigatorObserver` history to root-navigator routes.
 
 ## 1.0.0
 

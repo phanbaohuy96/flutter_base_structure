@@ -21,7 +21,10 @@
 * **Breaking — `dropdown_button2` 4.x:** the re-exported package moved from
   2.x to 4.x. Build items with `DropdownItem` instead of `DropdownMenuItem`,
   and pass the selection through `valueListenable` instead of `value`.
-  `DropdownMenuButton`'s API is unchanged.
+  `MenuItemStyleData` lost `height` and `customHeights`; item height is set
+  on each `DropdownItem`. `DropdownMenuButton` keeps its parameters and adds
+  `itemHeight` (default `kMinInteractiveDimension`) for that: replace
+  `menuItemStyleData: MenuItemStyleData(height: h)` with `itemHeight: h`.
 * **Breaking — `ListingUseCase`:** the use case now tracks only its pagination
   cursor and no longer retains the loaded items. Removed the public `pagination`
   and `data` getters; use `canNext` instead of `pagination.canNext`, and read the
