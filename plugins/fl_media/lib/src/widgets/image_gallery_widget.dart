@@ -61,6 +61,7 @@ class ImageGalleryWidget extends StatefulWidget {
 
 class _ImageGalleryWidgetState extends State<ImageGalleryWidget> {
   late final PageController _pageController;
+  late final ValueNotifier<int> _page;
 
   final slidePagekey = GlobalKey<ExtendedImageSlidePageState>();
 
@@ -69,20 +70,21 @@ class _ImageGalleryWidgetState extends State<ImageGalleryWidget> {
     _pageController = PageController(
       initialPage: widget.focusIndex,
     );
+    _page = ValueNotifier(widget.focusIndex);
     super.initState();
   }
 
   @override
   void dispose() {
     _pageController.dispose();
+    _page.dispose();
     super.dispose();
   }
 
   List<String> get images => widget.images;
 
-  double get _currentPage => _pageController.hasClients
-      ? _pageController.page ?? widget.focusIndex.toDouble()
-      : widget.focusIndex.toDouble();
+  /// The settled page, kept in range for indexing [images].
+  int get _currentPage => _page.value.clamp(0, images.length - 1);
 
   @override
   Widget build(BuildContext context) {
@@ -111,6 +113,7 @@ class _ImageGalleryWidgetState extends State<ImageGalleryWidget> {
                     child: PageView.builder(
                       itemCount: pageCount,
                       controller: _pageController,
+                      onPageChanged: (page) => _page.value = page,
                       itemBuilder: (context, index) {
                         final image = ImageZoom(
                           url: images[index],
@@ -143,11 +146,11 @@ class _ImageGalleryWidgetState extends State<ImageGalleryWidget> {
                   ),
                   // No onTap: tappable dots wrap each dot in a legacy-Material
                   // InkWell, which needs a legacy Material ancestor.
-                  child: ListenableBuilder(
-                    listenable: _pageController,
-                    builder: (context, _) => DotsIndicator(
+                  child: ValueListenableBuilder<int>(
+                    valueListenable: _page,
+                    builder: (context, _, _) => DotsIndicator(
                       dotsCount: pageCount,
-                      position: _currentPage.clamp(0, pageCount - 1),
+                      position: _currentPage.toDouble(),
                       decorator: const DotsDecorator(
                         color: Colors.grey,
                         activeColor: Colors.white,
@@ -167,7 +170,7 @@ class _ImageGalleryWidgetState extends State<ImageGalleryWidget> {
                   if (widget.onDownload != null && pageCount > 0)
                     IconButton(
                       onPressed: () => widget.onDownload!(
-                        images[_currentPage.round().clamp(0, pageCount - 1)],
+                        images[_currentPage],
                       ),
                       icon: const Icon(
                         Icons.save_alt_outlined,

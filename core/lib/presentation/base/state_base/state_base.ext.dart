@@ -116,9 +116,14 @@ void showFlushBar({
         backgroundColor ??
         globalNavigatorKey.currentContext?.theme.colorScheme.secondary ??
         Colors.white,
-    trailingWidget: const IconButton(
-      icon: Icon(Icons.close, color: Colors.black, size: 24),
-      onPressed: FlashyFlushbar.cancel,
+    // The flushbar overlay sits above every Material, and IconButton needs one
+    // when the app runs with useMaterial3: false.
+    trailingWidget: const Material(
+      type: MaterialType.transparency,
+      child: IconButton(
+        icon: Icon(Icons.close, color: Colors.black, size: 24),
+        onPressed: FlashyFlushbar.cancel,
+      ),
     ),
     animationDuration: const Duration(milliseconds: 300),
   ).show();
