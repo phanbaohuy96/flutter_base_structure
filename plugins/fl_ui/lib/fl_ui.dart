@@ -17,7 +17,6 @@ export 'src/loading.dart';
 export 'src/measure_size.dart';
 export 'src/menu_item_widget.dart';
 export 'src/mobile_scroll_behavior.dart';
-export 'src/page_indicator.dart';
 export 'src/receipt_shape.dart';
 export 'src/separator.dart';
 export 'src/smart_refresher_wrapper.dart';

@@ -20,15 +20,12 @@ export 'package:flutter_bloc/flutter_bloc.dart';
 export 'package:flutter_easyloading/flutter_easyloading.dart';
 export 'package:flutter_svg/flutter_svg.dart';
 export 'package:flutter_swipe_action_cell/core/cell.dart';
-export 'package:flutter_widget_from_html/flutter_widget_from_html.dart'
-    hide ImageSource;
 export 'package:fluttertoast/fluttertoast.dart';
 export 'package:logger/logger.dart';
 export 'package:mime/mime.dart';
 export 'package:rxdart/rxdart.dart';
 export 'package:shared_preferences/shared_preferences.dart';
 export 'package:sqflite/sqflite.dart';
-export 'package:table_calendar/table_calendar.dart';
 export 'package:timeago/timeago.dart';
 export 'package:uuid/uuid.dart';
 
@@ -44,7 +41,6 @@ export 'presentation/common_widget/export.dart';
 export 'presentation/extentions/extention.dart';
 export 'presentation/modules/dev_mode/dev_mode.dart';
 export 'presentation/modules/document_viewer/document_viewer_coordinator.dart';
-export 'presentation/modules/html_viewer/htmlviewer_coordinator.dart';
 export 'presentation/modules/webview/webview_coordinator.dart';
 export 'presentation/route/core_route.dart';
 export 'presentation/route/route.dart';

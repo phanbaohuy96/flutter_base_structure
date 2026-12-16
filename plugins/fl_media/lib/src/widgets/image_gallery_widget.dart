@@ -1,7 +1,4 @@
-import 'dart:math';
-
 import 'package:extended_image/extended_image.dart';
-import 'package:fl_ui/fl_ui.dart';
 import 'package:fl_utils/fl_utils.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -119,25 +116,6 @@ class _ImageGalleryWidgetState extends State<ImageGalleryWidget> {
                   ),
                 ),
               ],
-            ),
-            Positioned(
-              bottom: max(MediaQuery.of(context).padding.bottom, 16),
-              right: 0,
-              left: 0,
-              child: Container(
-                decoration: const BoxDecoration(
-                  boxShadow: [BoxShadow(blurRadius: 4, color: Colors.black12)],
-                ),
-                child: PageIndicatorWidget(
-                  countItem: pageCount,
-                  controller: _pageController,
-                  color: Colors.grey,
-                  size: const Size(8, 8),
-                  activeSize: const Size(8, 8),
-                  colorActive: Colors.white,
-                  initialPage: widget.focusIndex,
-                ),
-              ),
             ),
             Positioned(
               top: MediaQuery.of(context).padding.top,

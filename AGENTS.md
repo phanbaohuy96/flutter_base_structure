@@ -30,7 +30,7 @@ Primary libraries and patterns:
 - **Local storage**: storage seam (`CoreLocalDataManager` / `LocalDataManager`) over SharedPreferences + FlutterSecureStorage. `hive_ce` is declared in `core/pubspec.yaml` for a feature that genuinely needs a box; the template ships no default Hive store.
 - **Routing**: project route abstractions under `presentation/route`
 - **Localization**: CSV source files -> ARB -> generated localizations
-- **Material / Cupertino**: import `package:material_ui/material_ui.dart` and `package:cupertino_ui/cupertino_ui.dart`, never the deprecated `material.dart` / `cupertino.dart` libraries from the `flutter` package. Dependencies that still use the legacy Material library are bridged by `materialUiBridgeBuilder` (`fl_utils`, wrapping `MaterialUiCompatibilityBridge`) in every `MaterialApp.builder`. The bridge passes on only `colorScheme`, `textTheme`, `platform`, `visualDensity` and localizations: those widgets get default Material 3 component styling and ignore `useMaterial3: false` and theme extensions. material_ui widgets placed inside a legacy-Material route (for example chewie's fullscreen player) need their own material_ui `Material` ancestor.
+- **Material / Cupertino**: import `package:material_ui/material_ui.dart` and `package:cupertino_ui/cupertino_ui.dart`, never the deprecated `material.dart` / `cupertino.dart` libraries from the `flutter` package. Dependencies that still use the legacy Material library are bridged by `materialUiBridgeBuilder` (`fl_utils`, wrapping `MaterialUiCompatibilityBridge`) in every `MaterialApp.builder`. The bridge passes on only `colorScheme`, `textTheme`, `platform`, `visualDensity` and localizations: those widgets get default Material 3 component styling and ignore `useMaterial3: false` and theme extensions. material_ui widgets placed inside a legacy-Material route (for example chewie's fullscreen player) need their own material_ui `Material` ancestor. Widgets from packages still on the legacy library that use ink widgets (`InkWell`, `IconButton`, `ListTile`, `TextField`, ...) need a legacy `Material` ancestor, which material_ui pages do not provide: wrap them in one where you use them (`import 'package:flutter/material.dart' as legacy show Material, MaterialType;` with `// ignore: deprecated_member_use`).
 
 Dependency flow:
 
@@ -311,7 +311,7 @@ Quick need → widget map (not exhaustive — check the skill before building):
 | Confirm/notice dialog | `showNoticeDialog` / `showActionDialog` (`dialog_extention.dart`) |
 | Pull-to-refresh / load-more list | `SmartRefresherWrapper` |
 | Image | `ImageView` |
-| Video | `VideoControllerManager` / `VideoViewerScreen` |
+| Video | `VideoControllerManager` / `VideoViewerWidget` |
 | Media picker UI | `MediaPickerWidget` (selection/preview/multi-select; built on `PickFileHelper`) |
 | Grouped sliver list with sticky headers | `SliverGroupBuilder` (`group_sliver/`) |
 | Label/value row | `InfoItem` |
