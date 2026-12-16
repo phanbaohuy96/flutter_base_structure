@@ -72,6 +72,12 @@ class _ImageGalleryWidgetState extends State<ImageGalleryWidget> {
     super.initState();
   }
 
+  @override
+  void dispose() {
+    _pageController.dispose();
+    super.dispose();
+  }
+
   List<String> get images => widget.images;
 
   double get _currentPage => _pageController.hasClients
@@ -161,7 +167,7 @@ class _ImageGalleryWidgetState extends State<ImageGalleryWidget> {
                   if (widget.onDownload != null)
                     IconButton(
                       onPressed: () => widget.onDownload!(
-                        images[_pageController.page!.toInt()],
+                        images[_currentPage.round().clamp(0, pageCount - 1)],
                       ),
                       icon: const Icon(
                         Icons.save_alt_outlined,
