@@ -18,8 +18,8 @@ part '$moduleNameKey.entity.g.dart';
 abstract class $classNameKey with _\$$classNameKey {
   @JsonSerializable(explicitToJson: true, includeIfNull: false)
   const factory $classNameKey({
-    @JsonKey(name: 'id', fromJson: asOrNull) final String? id,
-    @JsonKey(name: 'name', fromJson: asOrNull) final String? name,
+    @JsonKey(name: 'id', fromJson: asOrNull) String? id,
+    @JsonKey(name: 'name', fromJson: asOrNull) String? name,
   }) = _$classNameKey;
 
   const $classNameKey._();

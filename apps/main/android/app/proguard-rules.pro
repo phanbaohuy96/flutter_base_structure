@@ -39,3 +39,15 @@
 }
 
 -keep class androidx.lifecycle.DefaultLifecycleObserver
+
+# AGP 9 dropped proguard-android.txt, which carried -dontoptimize; release and
+# profile builds now start from proguard-android-optimize.txt. Keep R8's code
+# optimizations (inlining, class merging) off so reflection-based plugins
+# behave as they did before the Flutter 3.50 upgrade. The optimize file also
+# adds -allowaccessmodification, which has no negation; it can only widen
+# member visibility, not rename or remove members.
+-dontoptimize
+
+# file_picker bundles Apache Tika, whose XMLReaderUtils references the optional
+# javax.xml.stream API (not on Android). R8 reports it as a missing class.
+-dontwarn javax.xml.stream.XMLStreamException

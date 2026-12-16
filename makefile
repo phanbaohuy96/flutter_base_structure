@@ -231,20 +231,20 @@ gen_all: gen_core gen_data_source gen_main
 # Code generation for core
 gen_core:
 	cd core/; \
-	$(DART) run build_runner build --delete-conflicting-outputs; \
+	$(DART) run build_runner build; \
 	$(DART) run module_generator:generate_export
 
 # Code generation for data_source
 gen_data_source:
 	cd modules/data_source/; \
-	$(DART) run build_runner build --delete-conflicting-outputs; \
+	$(DART) run build_runner build; \
 	$(DART) run module_generator:generate_export
 
 # Code generation for main app
 gen_main:
 	cd apps/main/; \
 	$(DART) run module_generator:generate_build_runner_config; \
-	$(DART) run build_runner build --delete-conflicting-outputs
+	$(DART) run build_runner build
 
 # Interactive code generation selector
 gen:

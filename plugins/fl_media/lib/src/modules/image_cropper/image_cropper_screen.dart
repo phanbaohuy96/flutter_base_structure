@@ -6,9 +6,9 @@ import 'dart:ui';
 
 import 'package:extended_image/extended_image.dart';
 import 'package:fl_ui/fl_ui.dart';
-import 'package:flutter/material.dart';
 import 'package:flutter_easyloading/flutter_easyloading.dart';
 import 'package:image_editor/image_editor.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:path_provider/path_provider.dart';
 
 import '../../l10n/localization_ext.dart';

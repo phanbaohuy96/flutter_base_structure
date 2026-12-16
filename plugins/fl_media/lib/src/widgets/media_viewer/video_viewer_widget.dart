@@ -1,5 +1,5 @@
 import 'package:chewie/chewie.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:visibility_detector/visibility_detector.dart';
 
 import '../../video/video_source.dart';

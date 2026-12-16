@@ -49,7 +49,7 @@ All generated files **are** committed to source control — CI does not regenera
 2. **Missing `part` directive** — every freezed/json/retrofit source needs the matching `part 'foo.freezed.dart';` / `part 'foo.g.dart';`.
 3. **Missing `sealed`** — freezed unions and the bloc `_StateData` require `sealed class`.
 4. **Missing `@Default(...)`** — non-nullable fields without a default break codegen.
-5. **Conflicting outputs** — the makefile already passes `--delete-conflicting-outputs`; if you're invoking `dart run build_runner` directly, do the same.
+5. **Conflicting outputs** — build_runner 2.16+ replaces conflicting outputs on its own, so `dart run build_runner build` needs no extra flag.
 
 ## Watch mode
 
@@ -57,7 +57,7 @@ Useful while iterating on a single package:
 
 ```bash
 cd apps/main
-fvm dart run build_runner watch --delete-conflicting-outputs   # or `dart run …` if no fvm
+fvm dart run build_runner watch   # or `dart run …` if no fvm
 ```
 
 Stop with Ctrl-C. Don't leave it running in CI.
@@ -81,7 +81,6 @@ git diff --exit-code -- '**/*.freezed.dart' '**/*.g.dart' '**/*.config.dart' \
 
 ## Common mistakes
 
-- Running `dart run build_runner build` without `--delete-conflicting-outputs` and stopping at the first conflict.
 - Editing `*.freezed.dart` to silence an analyzer warning — fix the source instead.
 - Forgetting that `make gen_main` does *not* touch `core/` or `modules/data_source/`. When core types change, run `make gen_all`.
 

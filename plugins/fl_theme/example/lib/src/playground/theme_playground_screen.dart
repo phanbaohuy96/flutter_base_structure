@@ -1,6 +1,6 @@
 import 'package:fl_theme/fl_theme.dart';
-import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
+import 'package:material_ui/material_ui.dart';
 
 import 'theme_editor_panel.dart';
 import 'theme_json_panel.dart';

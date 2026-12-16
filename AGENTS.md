@@ -30,6 +30,7 @@ Primary libraries and patterns:
 - **Local storage**: storage seam (`CoreLocalDataManager` / `LocalDataManager`) over SharedPreferences + FlutterSecureStorage. `hive_ce` is declared in `core/pubspec.yaml` for a feature that genuinely needs a box; the template ships no default Hive store.
 - **Routing**: project route abstractions under `presentation/route`
 - **Localization**: CSV source files -> ARB -> generated localizations
+- **Material / Cupertino**: import `package:material_ui/material_ui.dart` and `package:cupertino_ui/cupertino_ui.dart` (only `core` and `fl_ui` declare `cupertino_ui`; add it to a package's pubspec before importing it there), never the deprecated `material.dart` / `cupertino.dart` libraries from the `flutter` package. Dependencies that still use the legacy Material library are bridged by `materialUiBridgeBuilder` (`fl_utils`, wrapping `MaterialUiCompatibilityBridge`) in every `MaterialApp.builder`. The bridge passes on only `colorScheme`, `textTheme`, `platform`, `visualDensity` and localizations: those widgets get default Material 3 component styling and ignore `useMaterial3: false` and theme extensions. material_ui widgets placed inside a legacy-Material route (for example chewie's fullscreen player) need their own material_ui `Material` ancestor. Widgets from packages still on the legacy library that use ink widgets (`InkWell`, `IconButton`, `ListTile`, `TextField`, ..., and the `onTap` of `dots_indicator`'s `DotsIndicator`, which `core` re-exports) need a legacy `Material` ancestor. In `apps/main`, `EasyLoading.init` puts a legacy root `Material` above the navigator: those widgets work on material_ui pages, but they paint their ink on that root, so an opaque page background hides the splash. Without it (widget tests, the example apps, an app that drops EasyLoading) they throw "No Material widget found". Where that matters, wrap them in a legacy `Material` where you use them (`import 'package:flutter/material.dart' as legacy show Material, MaterialType;` with `// ignore: deprecated_member_use`).
 
 Dependency flow:
 
@@ -215,7 +216,7 @@ Rules:
 - Bloc extends `CoreBlocBase<E, S>` and is annotated `@Injectable()`. Apps that need cross-cutting bloc behavior (analytics, common error mapping, feature-flag plumbing) may introduce an `AppBlocBase<E, S> extends CoreBlocBase<E, S>` under `apps/main/lib/presentation/base/` and have feature blocs extend that instead. Don't add the indirection while it would stay empty.
 - Events are hand-written subclasses of one abstract `<Feature>Event`; do not use Freezed unions for events.
 - States are hand-written subclasses of one abstract `<Feature>State`; do not use `FeatureState.loading()` / `.loaded()` Freezed unions.
-- State subclasses share one Freezed `_StateData` class, declared `@freezed abstract class` (one factory constructor, so `abstract` rather than `sealed`). Its file starts with `// ignore_for_file: unused_element, unused_element_parameter`, which freezed 3's generated private-class factory requires.
+- State subclasses share one Freezed `_StateData` class, declared `@freezed abstract class` (one factory constructor, so `abstract` rather than `sealed`). Under freezed 4 it needs no `ignore_for_file` header; don't add the `unused_element` / `unused_element_parameter` ignores that freezed 3 required.
 - The abstract state exposes `copyWith<T extends FeatureState>({_StateData? data})` backed by a `_factories` map, resolved through the shared `resolveState` helper from `package:core/core.dart`.
 - Every concrete state class must be registered in `_factories` in the same edit. A missing registration throws a descriptive `StateError` naming the unregistered state (via `resolveState`), not an opaque null-check failure.
 - Use `package:core/core.dart` for BLoC exports instead of importing `flutter_bloc` directly.
@@ -310,7 +311,7 @@ Quick need → widget map (not exhaustive — check the skill before building):
 | Confirm/notice dialog | `showNoticeDialog` / `showActionDialog` (`dialog_extention.dart`) |
 | Pull-to-refresh / load-more list | `SmartRefresherWrapper` |
 | Image | `ImageView` |
-| Video | `VideoControllerManager` / `VideoViewerScreen` |
+| Video | `VideoControllerManager` / `VideoViewerWidget` |
 | Media picker UI | `MediaPickerWidget` (selection/preview/multi-select; built on `PickFileHelper`) |
 | Grouped sliver list with sticky headers | `SliverGroupBuilder` (`group_sliver/`) |
 | Label/value row | `InfoItem` |
@@ -342,7 +343,7 @@ Example:
 import 'dart:async';
 
 import 'package:core/core.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 import '../../../../di/di.dart';
 import '../bloc/feature_bloc.dart';

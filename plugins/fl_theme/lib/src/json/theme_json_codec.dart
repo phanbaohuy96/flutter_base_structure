@@ -1,6 +1,6 @@
 import 'dart:convert';
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// Decodes a JSON theme string into a map.
 Map<String, dynamic> decodeThemeJson(String source) {

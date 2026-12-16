@@ -3,7 +3,7 @@ import 'dart:io'
     if (dart.library.js_interop) 'package:extended_image_library/src/_platform_web.dart';
 
 import 'package:flutter/foundation.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 import '../../../fl_media.dart';
 import 'retry_button.dart';

@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// HSL-based color adjustments used by theme token defaults.
 extension FlThemeColorExt on Color {

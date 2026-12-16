@@ -33,7 +33,7 @@ allprojects {
 }
 
 buildscript {
-    ext.kotlin_version = '2.2.20'
+    ext.kotlin_version = '2.4.10'
 }
 
 rootProject.buildDir = '../build'

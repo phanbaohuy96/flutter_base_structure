@@ -1,7 +1,7 @@
 import 'package:fl_theme/fl_theme.dart';
 import 'package:fl_ui/fl_ui.dart';
-import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:material_ui/material_ui.dart';
 
 void main() {
   testWidgets('renders tokenized fl_ui components', (tester) async {

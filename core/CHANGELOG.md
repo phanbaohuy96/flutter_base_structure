@@ -1,5 +1,30 @@
 ## Unreleased
 
+* **Breaking — Flutter 3.50 / `material_ui`:** core's widgets import
+  `package:material_ui/material_ui.dart`; consumers need Flutter 3.50.
+* **Breaking — removed widgets built on legacy-Material ink widgets:**
+  `DateInputCalendarPicker`, `WeekInputCalendarPicker`,
+  `TableCalendarDatePicker` and `showCalendarDatePicker`;
+  `VideoViewerScreen`/`VideoViewerArgs`; `HtmlWidgetWrapper` and
+  `CustomHTMLWidgetFactory`; and the `HtmlViewerScreen` module
+  (`HtmlviewerScreenArgs`, `HtmlViewerRoute` and the `openHtmlViewer`
+  coordinator). Their packages need a legacy `Material` ancestor; see the
+  Material rule in `AGENTS.md`. To show HTML, use
+  `context.openWebView(html: ...)`. Forks depending on any of these should
+  vendor them from git history before upgrading.
+* **Breaking — dropped dependencies and re-exports:** core no longer depends
+  on or re-exports `table_calendar` and `flutter_widget_from_html`, and no
+  longer depends on `fwfh_chewie`, `chewie`, `video_player` (`fl_media`
+  declares these two itself) or `html`. Removed
+  `CoreCommonFunction.customStylesBuilder`, which only `HtmlWidgetWrapper`
+  used.
+* **Breaking — `dropdown_button2` 4.x:** the re-exported package moved from
+  2.x to 4.x. Build items with `DropdownItem` instead of `DropdownMenuItem`,
+  and pass the selection through `valueListenable` instead of `value`.
+  `MenuItemStyleData` lost `height` and `customHeights`; item height is set
+  on each `DropdownItem`. `DropdownMenuButton` keeps its parameters and adds
+  `itemHeight` (default `kMinInteractiveDimension`) for that: replace
+  `menuItemStyleData: MenuItemStyleData(height: h)` with `itemHeight: h`.
 * **Breaking — `ListingUseCase`:** the use case now tracks only its pagination
   cursor and no longer retains the loaded items. Removed the public `pagination`
   and `data` getters; use `canNext` instead of `pagination.canNext`, and read the

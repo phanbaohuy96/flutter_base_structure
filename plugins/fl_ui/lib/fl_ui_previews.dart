@@ -1,6 +1,6 @@
 import 'package:fl_theme/fl_theme.dart';
-import 'package:flutter/material.dart';
 import 'package:flutter/widget_previews.dart';
+import 'package:material_ui/material_ui.dart';
 
 import 'fl_ui.dart';
 
@@ -224,22 +224,8 @@ class _InformationPreview extends StatelessWidget {
         ),
         const SizedBox(height: 16),
         _PreviewSection(
-          title: 'Indicators',
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.stretch,
-            children: [
-              Separator(color: divider),
-              const SizedBox(height: 16),
-              Center(
-                child: PageIndicatorWidget(
-                  countItem: 4,
-                  initialPage: 1,
-                  color: divider,
-                  colorActive: theme.colorScheme.primary,
-                ),
-              ),
-            ],
-          ),
+          title: 'Separator',
+          child: Separator(color: divider),
         ),
       ],
     );

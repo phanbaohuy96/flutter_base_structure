@@ -138,12 +138,10 @@ All from `core/lib/presentation/extentions/dialog_extention.dart` — call direc
 | `VideoControllerManager` | Video controller lifecycle — see "Expensive" above. |
 | `VideoControllerWrapper` / `LocalVideoSource` / `NetworkVideoSource` | Video source/config plumbing for the controller manager. |
 | `VideoViewerWidget` | Embeddable video viewer with playback controls and swipe-to-dismiss support. |
-| `VideoViewerScreen` / `VideoViewerArgs` | Full video-viewer screen (route-ready). |
 | `ImageCropperScreen` / `context.cropImage(...)` | Platform-adaptive image-cropping flow exposed through the `ImageCropperCoordinator`. |
 | `MediaPickerWidget` + `MediaPickerController` / `MediaPickerConfig` / `MediaPickerStyle` | Full picker UI — selection, preview, multi-select — see "Expensive" above. |
 | `PickFileHelper` (`FileType`) | Native file/media picker with no bundled UI — what `MediaPickerWidget` is built on; use directly for a headless pick. |
 | `HorizontalImages` | Horizontal-scrolling row of images. |
-| `HtmlWidgetWrapper` | Render HTML content (incl. embedded video via `CustomHTMLWidgetFactory`). |
 
 ## Info display
 
@@ -163,7 +161,6 @@ All from `core/lib/presentation/extentions/dialog_extention.dart` — call direc
 |---|---|
 | `CustomTabbar` / `TabItem` | Custom-styled tab bar. |
 | `TabPageWidget` / `TabBox` | Tab-paged container. |
-| `PageIndicatorWidget` | Dot page indicator (for `PageView`/carousels). |
 
 ## Utility
 

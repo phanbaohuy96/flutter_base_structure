@@ -13,8 +13,7 @@ part '$moduleNameKey.g.dart';
 sealed class $classNameKey with _\$$classNameKey {
   @JsonSerializable(explicitToJson: true, includeIfNull: false)
   const factory $classNameKey({
-    @JsonKey(name: 'id', fromJson: asOrNull)
-    final String? id,
+    @JsonKey(name: 'id', fromJson: asOrNull) String? id,
   }) = _$classNameKey;
 
   const $classNameKey._();

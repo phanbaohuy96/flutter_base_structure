@@ -1,7 +1,7 @@
 import 'dart:math';
 
 import 'package:core/core.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 import '../../../../../generated/assets.dart';
 import '../../../../../l10n/localization_ext.dart';

@@ -65,7 +65,6 @@ class FeatureBloc extends CoreBlocBase<FeatureEvent, FeatureState> {
 ## Reference: state file (`<feature>_state.dart`)
 
 ```dart
-// ignore_for_file: unused_element
 part of '<feature>_bloc.dart';
 
 @freezed

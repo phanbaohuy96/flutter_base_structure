@@ -86,17 +86,17 @@
         {
             "label": "build_runner core",
             "type": "shell",
-            "command": "cd core/; dart run build_runner build --delete-conflicting-outputs; dart run module_generator:generate_export",
+            "command": "cd core/; dart run build_runner build; dart run module_generator:generate_export",
         },
         {
             "label": "build_runner modules:data_source",
             "type": "shell",
-            "command": "cd modules/data_source/; dart run build_runner build --delete-conflicting-outputs; dart run module_generator:generate_export",
+            "command": "cd modules/data_source/; dart run build_runner build; dart run module_generator:generate_export",
         },
         {
             "label": "build_runner apps:main",
             "type": "shell",
-            "command": "cd apps/main/; dart run module_generator:generate_build_runner_config; dart run build_runner build --delete-conflicting-outputs",
+            "command": "cd apps/main/; dart run module_generator:generate_build_runner_config; dart run build_runner build",
         },
         //-----Generate Asset-----
         {

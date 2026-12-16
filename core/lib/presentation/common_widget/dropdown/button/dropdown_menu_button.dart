@@ -1,11 +1,11 @@
 import 'package:dropdown_button2/dropdown_button2.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 export 'package:dropdown_button2/dropdown_button2.dart';
 
 typedef DropdownItemBuilder<T> = Widget Function(T item);
 
-class DropdownMenuButton<T> extends StatelessWidget {
+class DropdownMenuButton<T> extends StatefulWidget {
   const DropdownMenuButton({
     super.key,
     required this.customButton,
@@ -15,6 +15,7 @@ class DropdownMenuButton<T> extends StatelessWidget {
     this.onChanged,
     this.onTap,
     this.dropdownHeight = kMinInteractiveDimension * 6,
+    this.itemHeight = kMinInteractiveDimension,
     this.dropdownStyleData,
     this.menuItemStyleData = const MenuItemStyleData(),
   });
@@ -26,30 +27,60 @@ class DropdownMenuButton<T> extends StatelessWidget {
   final ValueChanged<T?>? onChanged;
   final void Function()? onTap;
   final double dropdownHeight;
+
+  /// Height of each menu item. dropdown_button2 4 sets it per item instead of
+  /// through `MenuItemStyleData.height`.
+  final double itemHeight;
   final DropdownStyleData? dropdownStyleData;
   final MenuItemStyleData menuItemStyleData;
+
+  @override
+  State<DropdownMenuButton<T>> createState() => _DropdownMenuButtonState<T>();
+}
+
+class _DropdownMenuButtonState<T> extends State<DropdownMenuButton<T>> {
+  late final ValueNotifier<T?> _valueNotifier = ValueNotifier<T?>(
+    widget.value,
+  );
+
+  @override
+  void didUpdateWidget(covariant DropdownMenuButton<T> oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    // ValueNotifier only notifies when the value actually changes.
+    _valueNotifier.value = widget.value;
+  }
+
+  @override
+  void dispose() {
+    _valueNotifier.dispose();
+    super.dispose();
+  }
 
   @override
   Widget build(BuildContext context) {
     return DropdownButtonHideUnderline(
       child: DropdownButton2<T>(
-        customButton: customButton,
+        customButton: widget.customButton,
         items: [
-          ...items.map(
-            (e) => DropdownMenuItem<T>(value: e, child: itemBuilder(e)),
+          ...widget.items.map(
+            (e) => DropdownItem<T>(
+              value: e,
+              height: widget.itemHeight,
+              child: widget.itemBuilder(e),
+            ),
           ),
         ],
-        value: value,
+        valueListenable: _valueNotifier,
         onChanged: (value) {
-          onChanged?.call(value);
+          widget.onChanged?.call(value);
         },
         onMenuStateChange: (isOpen) {
           if (isOpen) {
-            onTap?.call();
+            widget.onTap?.call();
           }
         },
         dropdownStyleData:
-            dropdownStyleData ??
+            widget.dropdownStyleData ??
             DropdownStyleData(
               decoration: BoxDecoration(
                 color: Colors.white,
@@ -58,10 +89,10 @@ class DropdownMenuButton<T> extends StatelessWidget {
               padding: EdgeInsets.zero,
               scrollPadding: EdgeInsets.zero,
               elevation: 2,
-              maxHeight: dropdownHeight,
+              maxHeight: widget.dropdownHeight,
               offset: const Offset(0, -5),
             ),
-        menuItemStyleData: menuItemStyleData,
+        menuItemStyleData: widget.menuItemStyleData,
       ),
     );
   }

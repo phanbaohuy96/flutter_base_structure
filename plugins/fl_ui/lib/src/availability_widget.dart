@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// A widget that controls the availability state of its child.
 /// When disabled, applies a greyscale effect with configurable opacity and

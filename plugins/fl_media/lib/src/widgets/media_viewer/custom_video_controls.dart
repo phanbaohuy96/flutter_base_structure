@@ -1,5 +1,5 @@
 import 'package:chewie/chewie.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:video_player/video_player.dart';
 
 class CustomVideoControls extends StatelessWidget {
@@ -21,6 +21,15 @@ class CustomVideoControls extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    // chewie's fullscreen route is a legacy-Material Scaffold, which the
+    // material_ui Slider below does not accept as its Material ancestor.
+    return Material(
+      type: MaterialType.transparency,
+      child: _buildControls(context),
+    );
+  }
+
+  Widget _buildControls(BuildContext context) {
     final chewieController = ChewieController.of(context);
     final videoController = chewieController.videoPlayerController;
     final textTheme = Theme.of(context).textTheme;

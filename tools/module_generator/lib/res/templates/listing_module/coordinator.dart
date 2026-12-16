@@ -2,7 +2,7 @@ import '../../../common/definitions.dart';
 
 const listingModuleCoordinator =
     '''import 'package:core/core.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 import '$modelFilterImportKey';
 import 'views/${moduleNameKey}_screen.dart';

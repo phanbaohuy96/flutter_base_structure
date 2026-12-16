@@ -2,7 +2,7 @@ import 'dart:math';
 
 import 'package:dartx/dartx.dart';
 import 'package:fl_media/fl_media.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 class HorizontalImages extends StatelessWidget {
   const HorizontalImages({

@@ -1,9 +1,9 @@
-//@GeneratedMicroModule;CorePackageModule;package:core/di/core_micro.module.dart
 // GENERATED CODE - DO NOT MODIFY BY HAND
 // ignore_for_file: type=lint
 // coverage:ignore-file
 
 // ignore_for_file: no_leading_underscores_for_library_prefixes
+
 import 'dart:async' as _i687;
 
 import 'package:core/common/components/event_bus/event_bus.dart' as _i5;
@@ -36,10 +36,10 @@ import 'package:core/presentation/common_bloc/app_bloc/app_bloc.dart' as _i204;
 import 'package:core/presentation/common_bloc/cubit/location_cubit.dart'
     as _i263;
 import 'package:core/presentation/theme/theme_dialog.dart' as _i288;
+import 'package:cupertino_ui/cupertino_ui.dart' as _i137;
 import 'package:dio/dio.dart' as _i361;
 import 'package:event_bus/event_bus.dart' as _i1017;
 import 'package:fl_utils/fl_utils.dart' as _i417;
-import 'package:flutter/cupertino.dart' as _i719;
 import 'package:flutter_secure_storage/flutter_secure_storage.dart' as _i558;
 import 'package:injectable/injectable.dart' as _i526;
 import 'package:shared_preferences/shared_preferences.dart' as _i460;
@@ -70,6 +70,8 @@ class CorePackageModule extends _i526.MicroPackageModule {
     gh.lazySingleton<_i1017.EventBus>(() => eventBusModule.eventBus);
     gh.lazySingleton<_i581.LocationService>(
         () => serviceModule.locationService());
+    gh.lazySingleton<_i5.EventBusManager>(
+        () => _i5.EventBusManager(gh<_i1017.EventBus>()));
     gh.factory<_i417.LogUtils>(
       () => logUtilsModule.devLogUtils,
       registerFor: {
@@ -77,13 +79,31 @@ class CorePackageModule extends _i526.MicroPackageModule {
         _STAG,
       },
     );
-    gh.factory<_i263.LocationCubit>(
-        () => _i263.LocationCubit(gh<_i494.LocationService>()));
     gh.lazySingleton<_i382.CoreLocalDataManager>(
         () => _i382.CoreLocalDataManager(
               gh<_i460.SharedPreferences>(),
               gh<_i558.FlutterSecureStorage>(),
             ));
+    gh.factory<_i417.LogUtils>(
+      () => logUtilsModule.prodLogUtils,
+      registerFor: {
+        _SANDBOX,
+        _PROD,
+      },
+    );
+    gh.factory<_i263.LocationCubit>(
+        () => _i263.LocationCubit(gh<_i494.LocationService>()));
+    gh.factoryParam<_i288.ThemeDialog, _i137.BuildContext, dynamic>((
+      context,
+      _,
+    ) =>
+        _i288.CoreThemeDialog(context));
+    gh.factory<_i857.AuthHeaderProvider>(
+        () => _i857.AuthHeaderProvider(gh<_i382.CoreLocalDataManager>()));
+    gh.factory<_i67.LanguageHeaderProvider>(
+        () => _i67.LanguageHeaderProvider(gh<_i1036.CoreLocalDataManager>()));
+    gh.lazySingleton<_i382.CoreAppPreferenceData>(() => datasourceModule
+        .coreAppPreferenceData(gh<_i382.CoreLocalDataManager>()));
     gh.factoryParam<_i204.AppGlobalBloc, _i204.AppGlobalState, dynamic>((
       appData,
       _,
@@ -92,26 +112,6 @@ class CorePackageModule extends _i526.MicroPackageModule {
           appData: appData,
           ldm: gh<_i494.CoreLocalDataManager>(),
         ));
-    gh.lazySingleton<_i382.CoreAppPreferenceData>(() => datasourceModule
-        .coreAppPreferenceData(gh<_i382.CoreLocalDataManager>()));
-    gh.factory<_i857.AuthHeaderProvider>(
-        () => _i857.AuthHeaderProvider(gh<_i382.CoreLocalDataManager>()));
-    gh.factory<_i67.LanguageHeaderProvider>(
-        () => _i67.LanguageHeaderProvider(gh<_i1036.CoreLocalDataManager>()));
-    gh.factory<_i417.LogUtils>(
-      () => logUtilsModule.prodLogUtils,
-      registerFor: {
-        _SANDBOX,
-        _PROD,
-      },
-    );
-    gh.factoryParam<_i288.ThemeDialog, _i719.BuildContext, dynamic>((
-      context,
-      _,
-    ) =>
-        _i288.CoreThemeDialog(context));
-    gh.lazySingleton<_i5.EventBusManager>(
-        () => _i5.EventBusManager(gh<_i1017.EventBus>()));
     gh.lazySingleton<_i524.RequestHeaderService>(
         () => serviceModule.requestHeaderService(
               gh<_i524.AppConfigHeaderProvider>(),
@@ -127,13 +127,13 @@ class CorePackageModule extends _i526.MicroPackageModule {
         () => datasourceModule.restApiRepo(gh<_i361.Dio>()));
     gh.factory<_i50.StorageRepository>(
         () => datasourceModule.storageRepo(gh<_i361.Dio>()));
-    gh.factory<_i934.StorageService>(() => serviceModule.storageService(
-          gh<_i50.StorageRepository>(),
-          gh<_i811.ImageCompressHelper>(),
-        ));
     gh.factory<_i841.AppApiService>(() => datasourceModule.createAppApiService(
           gh<_i908.RestApiRepository>(),
           gh<_i382.CoreLocalDataManager>(),
+        ));
+    gh.factory<_i934.StorageService>(() => serviceModule.storageService(
+          gh<_i50.StorageRepository>(),
+          gh<_i811.ImageCompressHelper>(),
         ));
   }
 }

@@ -1,6 +1,6 @@
 import 'package:fl_theme_example/src/theme_playground_app.dart';
-import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:material_ui/material_ui.dart';
 
 void main() {
   testWidgets('renders theme playground sections', (tester) async {

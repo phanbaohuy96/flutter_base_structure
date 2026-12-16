@@ -1,12 +1,10 @@
-// ignore_for_file: unused_element, unused_element_parameter
-
 part of 'signin_bloc.dart';
 
 @freezed
 abstract class _StateData with _$StateData {
   const factory _StateData({
-    @Default('') final String phone,
-    @Default('') final String password,
+    @Default('') String phone,
+    @Default('') String password,
   }) = __StateData;
 }
 

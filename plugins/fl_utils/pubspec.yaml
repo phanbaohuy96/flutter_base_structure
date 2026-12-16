@@ -5,11 +5,12 @@ homepage:
 
 environment:
   sdk: '>=3.8.0 <4.0.0'
-  flutter: ">=3.32.0"
+  flutter: ">=3.50.0"
 
 dependencies:
   flutter:
     sdk: flutter
+  material_ui: ^1.14.0
 
   flutter_multi_formatter: ^2.12.4
   logger: 2.6.1

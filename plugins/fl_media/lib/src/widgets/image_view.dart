@@ -5,10 +5,10 @@ import 'dart:ui' as ui;
 import 'package:extended_image/extended_image.dart';
 import 'package:fl_ui/fl_ui.dart';
 import 'package:fl_utils/fl_utils.dart';
-import 'package:flutter/material.dart';
 import 'package:flutter_avif/flutter_avif.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:flutter_svg_provider/flutter_svg_provider.dart' as svg_provider;
+import 'package:material_ui/material_ui.dart';
 
 typedef ImageViewErrorBuilder =
     Widget Function(

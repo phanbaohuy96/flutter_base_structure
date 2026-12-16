@@ -1,9 +1,9 @@
 import 'dart:math';
 
+import 'package:dots_indicator/dots_indicator.dart';
 import 'package:extended_image/extended_image.dart';
-import 'package:fl_ui/fl_ui.dart';
 import 'package:fl_utils/fl_utils.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 import 'hero_widget.dart';
 import 'image_zoom.dart';
@@ -61,6 +61,7 @@ class ImageGalleryWidget extends StatefulWidget {
 
 class _ImageGalleryWidgetState extends State<ImageGalleryWidget> {
   late final PageController _pageController;
+  late final ValueNotifier<int> _page;
 
   final slidePagekey = GlobalKey<ExtendedImageSlidePageState>();
 
@@ -69,10 +70,22 @@ class _ImageGalleryWidgetState extends State<ImageGalleryWidget> {
     _pageController = PageController(
       initialPage: widget.focusIndex,
     );
+    _page = ValueNotifier(widget.focusIndex);
     super.initState();
   }
 
+  @override
+  void dispose() {
+    _pageController.dispose();
+    _page.dispose();
+    super.dispose();
+  }
+
   List<String> get images => widget.images;
+
+  /// The page [PageView] reports as current (it switches once a swipe passes
+  /// halfway), kept in range for indexing [images].
+  int get _currentPage => _page.value.clamp(0, images.length - 1);
 
   @override
   Widget build(BuildContext context) {
@@ -101,6 +114,7 @@ class _ImageGalleryWidgetState extends State<ImageGalleryWidget> {
                     child: PageView.builder(
                       itemCount: pageCount,
                       controller: _pageController,
+                      onPageChanged: (page) => _page.value = page,
                       itemBuilder: (context, index) {
                         final image = ImageZoom(
                           url: images[index],
@@ -120,35 +134,44 @@ class _ImageGalleryWidgetState extends State<ImageGalleryWidget> {
                 ),
               ],
             ),
-            Positioned(
-              bottom: max(MediaQuery.of(context).padding.bottom, 16),
-              right: 0,
-              left: 0,
-              child: Container(
-                decoration: const BoxDecoration(
-                  boxShadow: [BoxShadow(blurRadius: 4, color: Colors.black12)],
-                ),
-                child: PageIndicatorWidget(
-                  countItem: pageCount,
-                  controller: _pageController,
-                  color: Colors.grey,
-                  size: const Size(8, 8),
-                  activeSize: const Size(8, 8),
-                  colorActive: Colors.white,
-                  initialPage: widget.focusIndex,
+            if (pageCount > 1)
+              Positioned(
+                bottom: max(MediaQuery.of(context).padding.bottom, 16),
+                right: 0,
+                left: 0,
+                child: Container(
+                  decoration: const BoxDecoration(
+                    boxShadow: [
+                      BoxShadow(blurRadius: 4, color: Colors.black12),
+                    ],
+                  ),
+                  // No onTap: tappable dots wrap each dot in a legacy-Material
+                  // InkWell, which needs a legacy Material ancestor.
+                  child: ValueListenableBuilder<int>(
+                    valueListenable: _page,
+                    builder: (context, _, _) => DotsIndicator(
+                      dotsCount: pageCount,
+                      position: _currentPage.toDouble(),
+                      decorator: const DotsDecorator(
+                        color: Colors.grey,
+                        activeColor: Colors.white,
+                        size: Size(8, 8),
+                        activeSize: Size(8, 8),
+                      ),
+                    ),
+                  ),
                 ),
               ),
-            ),
             Positioned(
               top: MediaQuery.of(context).padding.top,
               right: 0,
               child: Row(
                 children: [
                   ...?widget.actions,
-                  if (widget.onDownload != null)
+                  if (widget.onDownload != null && pageCount > 0)
                     IconButton(
                       onPressed: () => widget.onDownload!(
-                        images[_pageController.page!.toInt()],
+                        images[_currentPage],
                       ),
                       icon: const Icon(
                         Icons.save_alt_outlined,
