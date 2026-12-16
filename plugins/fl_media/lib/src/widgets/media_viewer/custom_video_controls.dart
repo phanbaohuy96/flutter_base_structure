@@ -25,7 +25,7 @@ class CustomVideoControls extends StatelessWidget {
     // material_ui Slider below does not accept as its Material ancestor.
     return Material(
       type: MaterialType.transparency,
-      child: Builder(builder: _buildControls),
+      child: _buildControls(context),
     );
   }
 

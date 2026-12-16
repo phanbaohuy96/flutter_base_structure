@@ -11,8 +11,10 @@
   them from git history before upgrading.
 * **Breaking — dropped dependencies and re-exports:** core no longer depends
   on or re-exports `table_calendar` and `flutter_widget_from_html`, and no
-  longer depends on `fwfh_chewie`, `chewie` or `video_player` (`fl_media`
-  declares the last two itself).
+  longer depends on `fwfh_chewie`, `chewie`, `video_player` (`fl_media`
+  declares these two itself) or `html`. Removed
+  `CoreCommonFunction.customStylesBuilder`, which only `HtmlWidgetWrapper`
+  used.
 * **Breaking — `dropdown_button2` 4.x:** the re-exported package moved from
   2.x to 4.x. Build items with `DropdownItem` instead of `DropdownMenuItem`,
   and pass the selection through `valueListenable` instead of `value`.

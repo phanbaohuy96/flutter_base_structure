@@ -16,6 +16,7 @@ dependencies:
   material_ui: ^1.14.0
 
   extended_image: ^10.0.1
+  dots_indicator: ^2.1.2
   flutter_svg_provider: ^1.0.3
   flutter_svg: ^2.0.9
   # Exact pins: apps/main/android/build.gradle disables flutter_avif_android's

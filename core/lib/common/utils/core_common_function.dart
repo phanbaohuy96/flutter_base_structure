@@ -1,4 +1,3 @@
-import 'package:html/dom.dart' as dom;
 import 'package:url_launcher/url_launcher.dart';
 
 import '../utils.dart';
@@ -108,89 +107,6 @@ class CoreCommonFunction extends CommonFunction {
         ${isCenter ? '</center>' : ''}
       </body>
     </html>''';
-  }
-
-  Map<String, String> customStylesBuilder(dom.Element element) {
-    final style = {'line-height': '1.5', 'margin': '0', 'padding': '0'};
-    switch (element.localName) {
-      case 'h2':
-        return {
-          'font-family': 'SF-Pro',
-          'font-size': '24px',
-          'margin-bottom': '12px',
-          ...style,
-        };
-      case 'h3':
-        return {
-          'font-family': 'SF-Pro',
-          'font-size': '18px',
-          'margin-bottom': '12px',
-          ...style,
-        };
-      case 'h4':
-        return {
-          'font-family': 'SF-Pro',
-          'font-size': '16px',
-          'margin-bottom': '10px',
-          ...style,
-        };
-      case 'p':
-        return {
-          'font-family': 'SF-Pro',
-          'font-size': '14px',
-          'margin-bottom': '10px',
-          ...style,
-        };
-      case 'a':
-        return {
-          'font-family': 'SF-Pro',
-          'text-decoration': 'underline',
-          ...style,
-        };
-      case 'img':
-        return {
-          'display': 'block',
-          'max-width': '100%',
-          'min-width': '50px',
-          ...style,
-        };
-      case 'figcaption':
-        return {'font-family': 'SF-Pro', 'text-align': 'center'};
-      case 'style':
-        return {
-          'font-family': 'SF-Pro',
-          'line-height': '1.5',
-          'margin': '0',
-          'padding': '0',
-        };
-      case '.table':
-        return {'width': '100% !important', ...style};
-      case 'table':
-        return {'border': '1px double #B3B3B3', ...style};
-      case 'th':
-      case 'td':
-        return {'border': '1px double #D9D9D9', ...style};
-      case 'ol':
-      case 'ul':
-        return {'padding-left': '24px', 'font-size': '14px'};
-      case '::marker':
-        return {
-          'unicode-bidi': 'isolate',
-          'font-variant-numeric': 'tabular-nums',
-          'text-transform': 'none',
-          'text-indent': '0px !important',
-          'text-align': 'start !important',
-          'text-align-last': 'start !important',
-          ...style,
-        };
-      default:
-        return {
-          'font-family': 'SF-Pro',
-          'line-height': '1.5',
-          'margin': '0',
-          'padding': '0',
-        };
-    }
   }
 
   @override

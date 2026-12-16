@@ -1,3 +1,6 @@
+import 'dart:math';
+
+import 'package:dots_indicator/dots_indicator.dart';
 import 'package:extended_image/extended_image.dart';
 import 'package:fl_utils/fl_utils.dart';
 import 'package:material_ui/material_ui.dart';
@@ -71,6 +74,10 @@ class _ImageGalleryWidgetState extends State<ImageGalleryWidget> {
 
   List<String> get images => widget.images;
 
+  double get _currentPage => _pageController.hasClients
+      ? _pageController.page ?? widget.focusIndex.toDouble()
+      : widget.focusIndex.toDouble();
+
   @override
   Widget build(BuildContext context) {
     final pageCount = images.length;
@@ -117,6 +124,34 @@ class _ImageGalleryWidgetState extends State<ImageGalleryWidget> {
                 ),
               ],
             ),
+            if (pageCount > 1)
+              Positioned(
+                bottom: max(MediaQuery.of(context).padding.bottom, 16),
+                right: 0,
+                left: 0,
+                child: Container(
+                  decoration: const BoxDecoration(
+                    boxShadow: [
+                      BoxShadow(blurRadius: 4, color: Colors.black12),
+                    ],
+                  ),
+                  // No onTap: tappable dots wrap each dot in a legacy-Material
+                  // InkWell, which needs a legacy Material ancestor.
+                  child: ListenableBuilder(
+                    listenable: _pageController,
+                    builder: (context, _) => DotsIndicator(
+                      dotsCount: pageCount,
+                      position: _currentPage.clamp(0, pageCount - 1),
+                      decorator: const DotsDecorator(
+                        color: Colors.grey,
+                        activeColor: Colors.white,
+                        size: Size(8, 8),
+                        activeSize: Size(8, 8),
+                      ),
+                    ),
+                  ),
+                ),
+              ),
             Positioned(
               top: MediaQuery.of(context).padding.top,
               right: 0,
