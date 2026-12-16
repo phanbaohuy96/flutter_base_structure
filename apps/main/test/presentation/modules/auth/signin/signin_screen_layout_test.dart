@@ -61,6 +61,11 @@ void main() {
           ...GlobalMaterialLocalizations.delegates,
         ],
         supportedLocales: AppLocale.supportedLocales,
+        // Same bridge as app.dart, so legacy-Material dependencies on this
+        // screen see the app theme and localizations as they do in the app.
+        builder: (context, child) =>
+            // ignore: deprecated_member_use
+            MaterialUiCompatibilityBridge(child: child!),
         home: MediaQuery(
           data: MediaQueryData(
             size: const Size(390, 844),

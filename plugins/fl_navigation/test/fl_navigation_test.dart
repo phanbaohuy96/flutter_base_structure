@@ -486,6 +486,30 @@ void main() {
       expect(router.canPop(), isFalse);
     });
   });
+
+  group('page type under a material_ui MaterialApp', () {
+    // go_router picks Material, Cupertino or no-transition pages by looking for
+    // the app widget; a go_router that only knows the legacy flutter/material
+    // MaterialApp falls back to NoTransitionPage for every route.
+    testWidgets('CustomRouter routes are built as MaterialPages', (
+      tester,
+    ) async {
+      final router = GoRouter(
+        initialLocation: '/start',
+        routes: [
+          _customTextRouter('/start', 'Start').toGoRoute(),
+          _customTextRouter('/target', 'Target').toGoRoute(),
+        ],
+      );
+
+      await tester.pumpWidget(MaterialApp.router(routerConfig: router));
+      unawaited(router.push<Object?>('/target'));
+      await tester.pumpAndSettle();
+
+      final route = ModalRoute.of(tester.element(find.text('Target')))!;
+      expect(route.settings, isA<MaterialPage<dynamic>>());
+    });
+  });
 }
 
 GoRouter _buildTextRouter({
